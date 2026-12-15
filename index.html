@@ -1,0 +1,596 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>__TITLE__ – __PERSON__</title>
+<meta name="description" content="__DESCRIPTION__">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="__APP_NAME__">
+<meta name="theme-color" content="#0a66c2">
+<link rel="apple-touch-icon" href="icon.png">
+<link rel="icon" href="icon.png">
+<style>
+  :root {
+    --bg: #f3f5f8; --card: #ffffff; --ink: #1d2939; --muted: #667085; --line: #e4e7ec; --hover: #f7f9fc;
+    --brand: #0a66c2; --brand-ink: #ffffff; --brand-soft: #e8f1fb; --chip: #f2f4f7;
+    --strong: #067647; --strong-bg: #dcfae6; --good: #b54708; --good-bg: #fef0c7; --weak: #475467; --weak-bg: #eaecf0;
+    --star: #e8a400; --danger: #b42318;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #0f141a; --card: #171e26; --ink: #e6edf3; --muted: #98a2b3; --line: #2a333d; --hover: #1d2630;
+      --brand: #3d8fe0; --brand-ink: #ffffff; --brand-soft: #1b2b3d; --chip: #212a34;
+      --strong: #47cd89; --strong-bg: #0f2e1f; --good: #fdb022; --good-bg: #33260b; --weak: #b0b8c4; --weak-bg: #262f3a;
+      --star: #fdb022; --danger: #f97066;
+    }
+  }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  [hidden] { display: none !important; }
+  body { margin: 0; background: var(--bg); color: var(--ink);
+    font: 15px/1.5 -apple-system, "Segoe UI", system-ui, Arial, sans-serif; }
+  a { color: var(--brand); }
+  .wrap { max-width: 1280px; margin: 0 auto; padding: max(16px, env(safe-area-inset-top)) 16px 40px; }
+  header.top { display: flex; flex-wrap: wrap; gap: 10px 14px; align-items: center; justify-content: space-between; }
+  header.top h1 { margin: 0; font-size: 22px; }
+  header.top h1 .who { display: block; font-size: 16px; font-weight: 600; color: var(--brand); margin-top: 2px; }
+  header.top p { margin: 2px 0 0; color: var(--muted); font-size: 14px; }
+  select, input[type=search] { font: inherit; font-size: 16px; color: var(--ink); background: var(--card);
+    border: 1px solid var(--line); border-radius: 8px; padding: 7px 10px; }
+  .btn { font: inherit; border: 1px solid var(--line); background: var(--card); color: var(--ink);
+    border-radius: 8px; padding: 7px 14px; cursor: pointer; text-decoration: none; display: inline-flex; align-items: center; gap: 6px; }
+  .btn:hover { border-color: var(--brand); }
+  .btn.primary { background: var(--brand); color: var(--brand-ink); border-color: var(--brand); font-weight: 600; }
+  .btn.on { background: var(--brand-soft); border-color: var(--brand); color: var(--brand); }
+  .btn.small { padding: 4px 10px; font-size: 13px; }
+  .status { margin-top: 10px; font-size: 14px; color: var(--muted); }
+  .status b { color: var(--ink); }
+  .tip { margin-top: 12px; padding: 12px 14px; border-radius: 10px; background: var(--brand-soft); border: 1px solid var(--brand);
+    font-size: 14px; display: flex; gap: 10px; align-items: flex-start; }
+  .tip button { margin-left: auto; border: 0; background: none; color: var(--muted); font-size: 20px; line-height: 1; cursor: pointer; }
+  .toolbar { margin-top: 14px; display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+  .toolbar input[type=search] { flex: 1 1 220px; min-width: 0; }
+  .views { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; margin-top: 14px; padding: 4px;
+    background: var(--chip); border: 1px solid var(--line); border-radius: 12px; max-width: 520px; }
+  .views button { font: inherit; font-weight: 600; font-size: 16px; border: 0; border-radius: 9px; padding: 10px 8px;
+    background: none; color: var(--muted); cursor: pointer; }
+  .views button[aria-selected="true"] { background: var(--card); color: var(--brand); box-shadow: 0 1px 4px rgba(0,0,0,.12); }
+  .postsearch { display: flex; gap: 8px; margin-top: 12px; }
+  .postsearch input { flex: 1; min-width: 0; font: inherit; font-size: 16px; color: var(--ink); background: var(--card);
+    border: 1px solid var(--line); border-radius: 8px; padding: 8px 10px; }
+  .topics { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 12px; margin-top: 14px; }
+  .topic { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 16px; }
+  .topic h3 { margin: 0 0 4px; font-size: 17px; }
+  .topic p { margin: 0 0 12px; font-size: 13px; color: var(--muted); }
+  .topic .links { display: flex; flex-wrap: wrap; gap: 6px; }
+  .topic .links a { padding: 7px 12px; font-size: 14px; }
+  .whenbar { display: flex; gap: 6px; margin-top: 12px; flex-wrap: wrap; }
+  .whenbar span { font-size: 14px; color: var(--muted); align-self: center; margin-right: 2px; }
+  .filters { margin-top: 8px; display: flex; flex-wrap: wrap; gap: 8px; }
+  .dd { position: relative; }
+  .dd > .btn { width: 100%; justify-content: space-between; gap: 8px; white-space: nowrap; }
+  .dd > .btn span { overflow: hidden; text-overflow: ellipsis; }
+  .dd > .btn::after { content: "▾"; color: var(--muted); font-size: 12px; }
+  .dd > .btn.set { border-color: var(--brand); color: var(--brand); background: var(--brand-soft); }
+  .panel { position: absolute; top: calc(100% + 4px); left: 0; z-index: 20; min-width: 240px; max-width: calc(100vw - 32px);
+    max-height: 60vh; overflow-y: auto; background: var(--card); border: 1px solid var(--line); border-radius: 10px;
+    box-shadow: 0 10px 28px rgba(0,0,0,.18); padding: 6px; }
+  .panel.right { left: auto; right: 0; }
+  .panel .quick { display: flex; gap: 14px; padding: 6px 10px 8px; border-bottom: 1px solid var(--line); margin-bottom: 4px; font-size: 13px; }
+  .panel .quick button { border: 0; background: none; color: var(--brand); font: inherit; font-weight: 600; cursor: pointer; padding: 0; }
+  .panel label { display: flex; align-items: center; gap: 10px; padding: 8px 10px; border-radius: 6px; cursor: pointer; font-size: 15px; }
+  .panel label:hover { background: var(--hover); }
+  .panel input { width: 18px; height: 18px; margin: 0; accent-color: var(--brand); flex: none; }
+  .panel .n { margin-left: auto; color: var(--muted); font-size: 13px; padding-left: 10px; }
+  .layout { display: grid; grid-template-columns: minmax(320px, 440px) 1fr; gap: 16px; margin-top: 14px; align-items: start; }
+  .list { background: var(--card); border: 1px solid var(--line); border-radius: 12px; overflow: hidden; }
+  .list-head { padding: 10px 14px; font-size: 13px; color: var(--muted); border-bottom: 1px solid var(--line); }
+  .items { max-height: calc(100vh - 140px); overflow-y: auto; }
+  .job { display: grid; grid-template-columns: 48px minmax(0, 1fr) auto; gap: 12px; padding: 12px 14px; border-bottom: 1px solid var(--line); cursor: pointer; }
+  .job:hover { background: var(--hover); }
+  .job.sel { background: var(--brand-soft); box-shadow: inset 3px 0 0 var(--brand); }
+  .job.applied .t { text-decoration: line-through; text-decoration-color: var(--muted); }
+  .logo { width: 48px; height: 48px; border-radius: 8px; object-fit: contain; background: #fff; border: 1px solid var(--line);
+    display: flex; align-items: center; justify-content: center; font-weight: 700; color: #475467; font-size: 18px; }
+  .job .t { font-weight: 600; color: var(--brand); line-height: 1.3; }
+  .job .c { font-size: 14px; }
+  .job .m { font-size: 13px; color: var(--muted); }
+  .badges { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 5px; }
+  .badge { font-size: 12px; padding: 1px 8px; border-radius: 99px; background: var(--chip); color: var(--muted); white-space: nowrap; }
+  .badge.strong { background: var(--strong-bg); color: var(--strong); font-weight: 600; }
+  .badge.good { background: var(--good-bg); color: var(--good); font-weight: 600; }
+  .badge.weak { background: var(--weak-bg); color: var(--weak); }
+  .badge.new { background: var(--brand); color: var(--brand-ink); font-weight: 600; }
+  .badge.hire { color: var(--strong); }
+  .badge.pay { background: var(--strong-bg); color: var(--strong); font-weight: 600; }
+  .badge.warn { color: var(--danger); }
+  .star { border: 0; background: none; font-size: 22px; cursor: pointer; color: var(--muted); line-height: 1; padding: 4px; }
+  .star.on { color: var(--star); }
+  .detail { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 20px;
+    position: sticky; top: 12px; max-height: calc(100vh - 24px); overflow-y: auto; }
+  .detail h2 { margin: 0; font-size: 21px; line-height: 1.3; }
+  .dhead { display: grid; grid-template-columns: 64px minmax(0, 1fr); gap: 14px; align-items: start; }
+  .dhead .logo { width: 64px; height: 64px; }
+  .dmeta { color: var(--muted); font-size: 14px; margin-top: 4px; }
+  .dactions { display: flex; flex-wrap: wrap; gap: 8px; margin: 16px 0; }
+  .criteria { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; margin: 10px 0 16px; }
+  .criteria div { background: var(--chip); border-radius: 8px; padding: 8px 10px; font-size: 14px; }
+  .criteria b { display: block; font-size: 12px; color: var(--muted); font-weight: 600; }
+  .desc { white-space: pre-line; font-size: 15px; line-height: 1.6; border-top: 1px solid var(--line); padding-top: 14px; overflow-wrap: anywhere; }
+  .empty { color: var(--muted); padding: 40px 20px; text-align: center; }
+  .closed { color: var(--danger); font-weight: 600; }
+  .back { display: none; }
+  @media (max-width: 900px) {
+    .layout { grid-template-columns: 1fr; }
+    .items { max-height: none; }
+    .detail { display: none; position: fixed; inset: 0; z-index: 10; border-radius: 0; border: 0; max-height: none; top: 0;
+      padding: max(16px, env(safe-area-inset-top)) 16px max(24px, env(safe-area-inset-bottom)); }
+    .detail.open { display: block; }
+    .back { display: inline-flex; margin-bottom: 14px; position: sticky; top: 0; z-index: 1; }
+    .dactions .btn { flex: 1 1 auto; justify-content: center; padding: 10px 14px; }
+    header.top h1 { font-size: 20px; }
+  }
+  @media (max-width: 640px) {
+    header.top { flex-wrap: nowrap; align-items: flex-start; }
+    header.top p { font-size: 13px; }
+    #refreshBtn { padding: 6px 10px; font-size: 14px; flex: none; }
+    .toolbar input[type=search] { flex-basis: 100%; }
+    .filters { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; }
+    .dd > .btn, #exportBtn { padding: 7px 8px; font-size: 14px; }
+    #exportBtn { justify-content: center; }
+    .list { margin-left: -16px; margin-right: -16px; border-radius: 0; border-left: 0; border-right: 0; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <div>
+      <h1>__TITLE__ <span class="who">for __PERSON__</span></h1>
+      <p>__TAGLINE__ Updated automatically every morning.</p>
+    </div>
+    <button class="btn" id="refreshBtn" title="Load the latest jobs">⟳ Refresh</button>
+  </header>
+  <div class="tip" id="homeTip" hidden>
+    <span>📱 <b>Tip:</b> tap <b>Share</b> <span aria-hidden="true">⬆︎</span> at the bottom of Safari, then <b>Add to Home Screen</b>. The __TITLE__ then opens like an app.</span>
+    <button id="tipClose" aria-label="Close tip">×</button>
+  </div>
+
+  <nav class="views" role="tablist">
+    <button role="tab" data-view="jobs">💼 Jobs</button>
+    <button role="tab" data-view="posts">📝 LinkedIn posts</button>
+  </nav>
+
+  <div id="jobsView">
+  <div class="status" id="status">Loading jobs…</div>
+  <div class="toolbar">
+    <input type="search" id="q" placeholder="Search title, company or city…">
+  </div>
+  <div class="filters" id="filters"></div>
+
+  <div class="layout">
+    <section class="list">
+      <div class="list-head" id="listHead"></div>
+      <div class="items" id="items"></div>
+    </section>
+    <section class="detail" id="detail"><div class="empty">Select a job to see its details.</div></section>
+  </div>
+  </div>
+
+  <div id="postsView" hidden>
+    <p class="status">Many __POSTS_TOPIC__ openings are announced only in LinkedIn <b>posts</b>, not as job listings. Each button opens LinkedIn's
+      post search, newest first. Sign in to LinkedIn to see the results; on a phone it opens in the LinkedIn app.</p>
+    <div class="whenbar" id="whenBar" role="radiogroup" aria-label="Posted"></div>
+    <form class="postsearch" id="postSearch">
+      <input type="search" id="postTopic" placeholder="hiring + a role, e.g. __POST_EXAMPLE__" aria-label="Topic">
+      <button class="btn primary" type="submit">Search posts</button>
+    </form>
+    <div class="topics" id="topics"></div>
+  </div>
+</div>
+
+<script>
+  // Everything person-specific comes from site.json (update_jobs.py writes it in here)
+  const SITE = /*__SITE_CONFIG__*/{};
+
+  const COUNTRIES = SITE.countries.map(c => ({ code: c.code, name: c.name, flag: c.flag || "🌐" }));
+  const COUNTRY = Object.fromEntries(COUNTRIES.map(c => [c.code, c]));
+
+  // How well a job fits the CV: scored from title + description by update_jobs.py
+  const score = job => job.score || 0;
+  const level = s => s >= SITE.thresholds.strong ? "strong" : s >= SITE.thresholds.good ? "good" : "weak";
+  const LEVEL_LABEL = { strong: "Strong match", good: "Good match", weak: "Possible match" };
+
+  // Skills for the "Skills" filter (set per job by update_jobs.py; a job can have several)
+  const TITLE_GROUPS = [...SITE.skills.map(s => ({ id: s.id, name: s.label })), { id: "other", name: "Other" }];
+  const titleGroups = j => (j.areas && j.areas.length ? j.areas : ["other"]);
+
+  // Position types (set per job by update_jobs.py)
+  const PTYPES = [...SITE.roles.map(r => ({ id: r.id, name: r.label })), { id: "other", name: "Other roles" }];
+
+  // Optional filters: years of experience asked, salary, who can apply (each switched on in site.json)
+  const EXP = SITE.experience;
+  const EXPS = EXP ? [...EXP.buckets.map(b => ({ id: b.id, name: b.label })), { id: "none", name: "Not stated" }] : [];
+  const expGroup = j => j.years == null || !EXP ? "none" : (EXP.buckets.find(b => j.years <= b.max) || EXP.buckets[EXP.buckets.length - 1]).id;
+  const PAYS = SITE.salary ? [
+    { id: "100", name: "💰 $100k+ a year" },
+    { id: "50", name: "$50k–100k a year" },
+    { id: "low", name: "Under $50k a year" },
+    { id: "none", name: "Not stated" }
+  ] : [];
+  const payGroup = j => !j.pay ? "none" : j.pay.usd >= 100000 ? "100" : j.pay.usd >= 50000 ? "50" : "low";
+  const WHOS = SITE.who_can_apply ? [
+    { id: "open", name: `🌍 Open to anywhere / ${SITE.who_can_apply.home_name || "your country"}` },
+    { id: "unknown", name: "Not stated" },
+    { id: "local", name: "🔒 Locals only (residence / work permit)" }
+  ] : [];
+  const whoOf = j => j.who || "unknown";
+  const PTYPE_NAME = Object.fromEntries(PTYPES.map(p => [p.id, p.name]));
+  const ptypeOf = j => j.ptype || "other";
+  const AGES = [
+    { id: "3", name: "Last 3 days", max: 3 },
+    { id: "7", name: "4–7 days ago", max: 7 },
+    { id: "14", name: "1–2 weeks ago", max: 14 },
+    { id: "older", name: "2–4 weeks ago", max: Infinity }
+  ];
+  const ageGroup = j => AGES.find(a => ageDays(j.date) <= a.max).id;
+
+  // ---------- storage (this phone only) ----------
+  const KEY = SITE.storage_key;   // own key per site: all sites of one GitHub user share one github.io address
+  const store = {
+    get() { try { return JSON.parse(localStorage.getItem(KEY)) || {}; } catch (e) { return {}; } },
+    set(v) { try { localStorage.setItem(KEY, JSON.stringify(v)); } catch (e) {} }
+  };
+  const saved = store.get();
+  const prefs = {
+    starred: saved.starred || {},   // id -> job
+    applied: saved.applied || {},   // id -> date
+    hidden: saved.hidden || {},     // id -> true
+    tipClosed: !!saved.tipClosed,
+    side: saved.side === "posts" ? "posts" : "jobs",
+    postWhen: saved.postWhen
+  };
+  const savePrefs = () => store.set(prefs);
+
+  const view = {
+    q: "", selected: null, open: null,
+    title: new Set(TITLE_GROUPS.map(g => g.id)),
+    ptype: new Set(PTYPES.map(p => p.id)),
+    country: new Set(COUNTRIES.map(c => c.code)),
+    exp: new Set(EXPS.map(e => e.id)),
+    pay: new Set(PAYS.map(p => p.id)),
+    who: new Set(WHOS.map(w => w.id)),
+    match: new Set(["strong", "good"]),
+    age: new Set(AGES.map(a => a.id)),
+    show: "all", sort: "match"
+  };
+  let data = { updated: null, jobs: [], details: {} };
+
+  const el = id => document.getElementById(id);
+  const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  const safeUrl = u => /^https:\/\//i.test(u || "") ? u : "";
+  const fmtDate = d => d ? new Date(d + "T00:00:00").toLocaleDateString(undefined, { day: "numeric", month: "short", year: "numeric" }) : "";
+  const ageDays = d => d ? Math.floor((Date.now() - new Date(d + "T00:00:00")) / 864e5) : 0;
+  function ago(d) {
+    if (!d) return "";
+    const days = ageDays(d);
+    return days <= 0 ? "today" : days === 1 ? "1 day ago" : days < 7 ? `${days} days ago`
+      : days < 14 ? "1 week ago" : days < 31 ? `${Math.floor(days / 7)} weeks ago` : `${Math.floor(days / 30)} months ago`;
+  }
+
+  async function load() {
+    el("status").textContent = "Loading jobs…";
+    try {
+      const r = await fetch("jobs.json?t=" + Date.now(), { cache: "no-store" });
+      if (!r.ok) throw new Error(r.status);
+      data = await r.json();
+      data.details = data.details || {};
+      for (const j of data.jobs) if (prefs.starred[j.id]) prefs.starred[j.id] = j;
+      savePrefs();
+      el("status").innerHTML = `Last updated <b>${esc(new Date(data.updated).toLocaleString(undefined, { weekday: "short", day: "numeric", month: "short", hour: "numeric", minute: "2-digit" }))}</b> · ${data.jobs.length} ${SITE.remote_only ? "remote " : ""}jobs from the last month · updates every morning`;
+    } catch (e) {
+      el("status").innerHTML = '<span class="closed">Could not load the jobs. Check your internet and tap ⟳ Refresh.</span>';
+    }
+    view.selected = null;
+    render();
+  }
+
+  // ---------- list ----------
+  function allJobs() {
+    const map = new Map(data.jobs.map(j => [j.id, j]));
+    for (const [id, j] of Object.entries(prefs.starred)) if (!map.has(id) && j && j.id) map.set(id, j);
+    return [...map.values()].map(j => ({ ...j, score: score(j) }));
+  }
+  function visibleJobs() {
+    const q = view.q.toLowerCase();
+    let list = allJobs().filter(j => {
+      if (view.show === "starred") return prefs.starred[j.id];
+      if (view.show === "applied") return prefs.applied[j.id];
+      if (view.show === "hidden") return prefs.hidden[j.id];
+      return !prefs.hidden[j.id];
+    });
+    if (view.show === "all") {
+      list = list.filter(j => view.match.has(level(j.score)) && view.age.has(ageGroup(j)));
+    }
+    list = list.filter(j => view.country.has(j.country) && view.ptype.has(ptypeOf(j)) && titleGroups(j).some(g => view.title.has(g))
+      && (!EXP || view.exp.has(expGroup(j))) && (!PAYS.length || view.pay.has(payGroup(j))) && (!WHOS.length || view.who.has(whoOf(j))));
+    if (q) list = list.filter(j => `${j.title} ${j.company} ${j.location}`.toLowerCase().includes(q));
+    const byDate = (a, b) => (b.date || "").localeCompare(a.date || "");
+    if (view.sort === "date") list.sort(byDate);
+    else if (view.sort === "exp") list.sort((a, b) => (a.years ?? 99) - (b.years ?? 99) || b.score - a.score);
+    else if (view.sort === "pay") list.sort((a, b) => ((b.pay || {}).usd || 0) - ((a.pay || {}).usd || 0) || b.score - a.score);
+    else if (view.sort === "company") list.sort((a, b) => a.company.localeCompare(b.company));
+    else list.sort((a, b) => b.score - a.score || byDate(a, b));
+    return list;
+  }
+
+  // years of experience, salary, who can apply, and warnings read from the ad
+  const WHO_BADGE = { open: "🌍 Open to anywhere", local: "🔒 Locals only" };
+  const yearsClass = y => { if (!EXP) return ""; const i = EXP.buckets.findIndex(b => y <= b.max); return i === 0 ? " pay" : i === EXP.buckets.length - 1 || i < 0 ? " warn" : ""; };
+  const extraBadges = j => [
+    j.years != null ? `<span class="badge${yearsClass(j.years)}">${j.years === 0 ? "🌱 Fresh graduates OK" : `${j.years}+ years`}</span>` : "",
+    j.pay ? `<span class="badge pay" title="About $${Math.round(j.pay.usd / 1000)}k a year">${esc(j.pay.text)}</span>` : "",
+    WHO_BADGE[j.who] ? `<span class="badge${j.who === "open" ? " pay" : " warn"}">${WHO_BADGE[j.who]}</span>` : "",
+    j.nationals ? '<span class="badge warn" title="The ad is for Gulf nationals only">🔒 Nationals only</span>' : "",
+    j.hybrid ? '<span class="badge warn" title="The ad also mentions office days">🏢 May be hybrid</span>' : "",
+    j.lang ? `<span class="badge warn">🗣 ${j.lang === "Not English" ? "Ad not in English" : "Needs " + esc(j.lang)}</span>` : ""
+  ].join("");
+
+  function logoHtml(j) {
+    const initials = esc((j.company || "?").trim().slice(0, 1).toUpperCase());
+    return safeUrl(j.logo)
+      ? `<img class="logo" src="${esc(j.logo)}" alt="" loading="lazy" referrerpolicy="no-referrer" data-i="${initials}"
+           onerror="this.replaceWith(Object.assign(document.createElement('div'), {className: 'logo', textContent: this.dataset.i}))">`
+      : `<div class="logo">${initials}</div>`;
+  }
+
+  // ---------- filter dropdowns (checklists) ----------
+  function dropdowns() {
+    const all = allJobs(), shown = all.filter(j => !prefs.hidden[j.id]);
+    const count = fn => { const n = {}; for (const j of shown) for (const k of [].concat(fn(j))) n[k] = (n[k] || 0) + 1; return n; };
+    const byTitle = count(titleGroups), byCountry = count(j => j.country),
+      byMatch = count(j => level(j.score)), byAge = count(ageGroup), byType = count(ptypeOf),
+      byExp = count(expGroup), byPay = count(payGroup), byWho = count(whoOf);
+    return [
+      { key: "ptype", label: "Role", multi: true,
+        options: PTYPES.map(p => ({ id: p.id, name: p.name, n: byType[p.id] || 0 })) },
+      { key: "title", label: SITE.skills_label || "Skills", multi: true,
+        options: TITLE_GROUPS.map(g => ({ id: g.id, name: g.name, n: byTitle[g.id] || 0 })) },
+      { key: "country", label: SITE.country_label || "Country", multi: true,
+        options: COUNTRIES.map(c => ({ id: c.code, name: `${c.flag} ${c.name}`, n: byCountry[c.code] || 0 })) },
+      ...(EXP ? [{ key: "exp", label: "Years", multi: true,
+        options: EXPS.map(e => ({ id: e.id, name: e.name, n: byExp[e.id] || 0 })) }] : []),
+      ...(PAYS.length ? [{ key: "pay", label: "Salary", multi: true,
+        options: PAYS.map(p => ({ id: p.id, name: p.name, n: byPay[p.id] || 0 })) }] : []),
+      ...(WHOS.length ? [{ key: "who", label: "Open to", multi: true,
+        options: WHOS.map(w => ({ id: w.id, name: w.name, n: byWho[w.id] || 0 })) }] : []),
+      { key: "match", label: "Match", multi: true,
+        options: ["strong", "good", "weak"].map(l => ({ id: l, name: LEVEL_LABEL[l], n: byMatch[l] || 0 })) },
+      { key: "age", label: "Posted", multi: true,
+        options: AGES.map(a => ({ id: a.id, name: a.name, n: byAge[a.id] || 0 })) },
+      { key: "show", label: "Show", multi: false, options: [
+        { id: "all", name: "All jobs", n: shown.length },
+        { id: "starred", name: "★ Shortlist", n: all.filter(j => prefs.starred[j.id]).length },
+        { id: "applied", name: "✓ Applied", n: all.filter(j => prefs.applied[j.id]).length },
+        { id: "hidden", name: "Hidden", n: all.filter(j => prefs.hidden[j.id]).length }] },
+      { key: "sort", label: "Sort", multi: false, options: [
+        { id: "match", name: "Best match first" },
+        ...(PAYS.length ? [{ id: "pay", name: "Highest pay first" }] : []),
+        ...(EXP ? [{ id: "exp", name: "Least experience first" }] : []),
+        { id: "date", name: "Newest first" }, { id: "company", name: "Company A–Z" }] }
+    ];
+  }
+  function ddLabel(d) {
+    if (!d.multi) {
+      const o = d.options.find(o => o.id === view[d.key]);
+      return { text: d.key === "show" ? o.name : `Sort: ${o.name.replace(" first", "")}`, set: d.key === "show" && view.show !== "all" };
+    }
+    const sel = d.options.filter(o => view[d.key].has(o.id));
+    if (sel.length === d.options.length) return { text: `${d.label}: All`, set: false };
+    if (sel.length === 0) return { text: `${d.label}: None`, set: true };
+    if (sel.length === 1) return { text: sel[0].name, set: true };
+    return { text: `${d.label} (${sel.length})`, set: true };
+  }
+  function renderFilters() {
+    el("filters").innerHTML = dropdowns().map(d => {
+      const lb = ddLabel(d);
+      const items = d.options.map(o => {
+        const on = d.multi ? view[d.key].has(o.id) : view[d.key] === o.id;
+        return `<label><input type="${d.multi ? "checkbox" : "radio"}" name="dd-${d.key}" data-opt="${d.key}" value="${esc(o.id)}"${on ? " checked" : ""}>
+          <span>${esc(o.name)}</span>${o.n !== undefined ? `<span class="n">${o.n}</span>` : ""}</label>`;
+      }).join("");
+      return `<div class="dd">
+        <button class="btn${lb.set ? " set" : ""}" data-dd="${d.key}" aria-expanded="${view.open === d.key}"><span>${esc(lb.text)}</span></button>
+        ${view.open === d.key ? `<div class="panel">
+          ${d.multi ? `<div class="quick"><button data-all="${d.key}">Select all</button><button data-none="${d.key}">Clear</button></div>` : ""}
+          ${items}</div>` : ""}
+      </div>`;
+    }).join("") + `<button class="btn" id="exportBtn" data-export title="Download the shortlist as a spreadsheet file">⬇ Export</button>`;
+    const panel = el("filters").querySelector(".panel");
+    if (panel && panel.getBoundingClientRect().right > window.innerWidth - 8) panel.classList.add("right");
+  }
+
+  function render() {
+    renderFilters();
+    const list = visibleJobs();
+    el("listHead").textContent = `${list.length} job${list.length === 1 ? "" : "s"}` +
+      (view.show === "all" && !view.match.has("weak") ? " · possible matches hidden, tick them in “Match” to see them" : "");
+    if (!list.length) {
+      el("items").innerHTML = `<div class="empty">${data.jobs.length || view.show !== "all" ? "No jobs match these filters." : "No jobs yet."}</div>`;
+    } else {
+      el("items").innerHTML = list.map(j => {
+        const lv = level(j.score), c = COUNTRY[j.country];
+        return `<div class="job${view.selected === j.id ? " sel" : ""}${prefs.applied[j.id] ? " applied" : ""}" data-id="${esc(j.id)}">
+          ${logoHtml(j)}
+          <div>
+            <div class="t">${esc(j.title)}</div>
+            <div class="c">${esc(j.company)}</div>
+            <div class="m">${esc(j.location)}</div>
+            <div class="badges">
+              <span class="badge ${lv}">${LEVEL_LABEL[lv]}</span>
+              <span class="badge">${esc(PTYPE_NAME[ptypeOf(j)])}</span>
+              ${j.isNew ? '<span class="badge new">New</span>' : ""}
+              ${c ? `<span class="badge">${c.flag} ${esc(c.code)}</span>` : ""}
+              <span class="badge" title="${esc(fmtDate(j.date))}">${esc(ago(j.date) || j.posted)}</span>
+              ${j.benefit ? `<span class="badge hire">${esc(j.benefit)}</span>` : ""}
+              ${extraBadges(j)}
+              ${prefs.applied[j.id] ? '<span class="badge strong">✓ Applied</span>' : ""}
+            </div>
+          </div>
+          <button class="star${prefs.starred[j.id] ? " on" : ""}" data-star="${esc(j.id)}" aria-label="Add to shortlist">${prefs.starred[j.id] ? "★" : "☆"}</button>
+        </div>`;
+      }).join("");
+    }
+    if (!view.selected && list.length && window.innerWidth > 900) select(list[0].id, false);
+    else renderDetail();
+  }
+
+  // ---------- detail ----------
+  const findJob = id => allJobs().find(j => j.id === id);
+  function select(id, open = true) {
+    view.selected = id;
+    document.querySelectorAll(".job").forEach(n => n.classList.toggle("sel", n.dataset.id === id));
+    renderDetail();
+    if (open) { el("detail").classList.add("open"); el("detail").scrollTop = 0; document.body.style.overflow = window.innerWidth <= 900 ? "hidden" : ""; }
+  }
+  function closeDetail() { el("detail").classList.remove("open"); document.body.style.overflow = ""; }
+  function renderDetail() {
+    const j = view.selected && findJob(view.selected);
+    const box = el("detail");
+    if (!j) { box.innerHTML = '<div class="empty">Select a job to see its details.</div>'; return; }
+    const d = data.details[j.id];
+    const lv = level(j.score), c = COUNTRY[j.country];
+    const crit = d && d.criteria ? Object.entries(d.criteria) : [];
+    box.innerHTML = `
+      <button class="btn small back" data-back>← Back to jobs</button>
+      <div class="dhead">
+        ${logoHtml(j)}
+        <div>
+          <h2>${esc(j.title)}</h2>
+          <div>${safeUrl(j.companyUrl) ? `<a href="${esc(j.companyUrl)}" target="_blank" rel="noopener">${esc(j.company)}</a>` : esc(j.company)}</div>
+          <div class="dmeta">${esc(j.location)}${c ? " " + c.flag : ""} · Posted ${esc(fmtDate(j.date))} (${esc(ago(j.date) || j.posted)})${d && d.applicants ? " · " + esc(d.applicants) : ""}</div>
+          <div class="badges">
+            <span class="badge ${lv}">${LEVEL_LABEL[lv]}</span>
+            ${j.benefit ? `<span class="badge hire">${esc(j.benefit)}</span>` : ""}
+            ${extraBadges(j)}
+          </div>
+        </div>
+      </div>
+      ${d && d.closed ? '<p class="closed">LinkedIn says this job is no longer accepting applications.</p>' : ""}
+      <div class="dactions">
+        <a class="btn primary" href="${esc(j.url)}" target="_blank" rel="noopener">Apply on LinkedIn ↗</a>
+        ${d && safeUrl(d.applyUrl) ? `<a class="btn" href="${esc(d.applyUrl)}" target="_blank" rel="noopener">Company website ↗</a>` : ""}
+        <button class="btn${prefs.starred[j.id] ? " on" : ""}" data-star="${esc(j.id)}">${prefs.starred[j.id] ? "★ In shortlist" : "☆ Shortlist"}</button>
+        <button class="btn${prefs.applied[j.id] ? " on" : ""}" data-applied="${esc(j.id)}">${prefs.applied[j.id] ? "✓ Applied" : "Mark as applied"}</button>
+        <button class="btn" data-hide="${esc(j.id)}">${prefs.hidden[j.id] ? "Unhide" : "Hide"}</button>
+      </div>
+      ${crit.length ? `<div class="criteria">${crit.map(([k, v]) => `<div><b>${esc(k)}</b>${esc(v)}</div>`).join("")}</div>` : ""}
+      <div class="desc">${d && d.description ? esc(d.description)
+        : 'The full description of this job is on LinkedIn. Tap <b>Apply on LinkedIn</b> to read it.'}</div>`;
+  }
+
+  // ---------- actions ----------
+  function toggle(map, id, value) {
+    if (map[id]) delete map[id]; else map[id] = value;
+    savePrefs(); render();
+  }
+  function exportCsv() {
+    const rows = Object.values(prefs.starred).filter(j => j && j.id);
+    if (!rows.length) { alert("Your shortlist is empty. Tap ☆ on a job to add it."); return; }
+    const head = ["Title", "Company", "Location", "Country", "Years asked", "Salary", "Posted", "Applied", "LinkedIn link"];
+    const cell = v => `"${String(v ?? "").replace(/"/g, '""')}"`;
+    const csv = [head, ...rows.map(j => [j.title, j.company, j.location, (COUNTRY[j.country] || {}).name, j.years,
+      (j.pay || {}).text, j.date, prefs.applied[j.id] ? "Yes" : "No", j.url])].map(r => r.map(cell).join(",")).join("\r\n");
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(new Blob(["﻿" + csv], { type: "text/csv" }));
+    a.download = "job-shortlist.csv";
+    a.click();
+    setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+  }
+
+  document.addEventListener("click", e => {
+    if (view.open && !e.target.closest(".dd")) { view.open = null; renderFilters(); }
+    const t = e.target.closest("[data-star],[data-applied],[data-hide],[data-dd],[data-all],[data-none],[data-export],[data-back],.job");
+    if (!t) return;
+    if (t.dataset.star) { e.stopPropagation(); return toggle(prefs.starred, t.dataset.star, findJob(t.dataset.star)); }
+    if (t.dataset.applied) return toggle(prefs.applied, t.dataset.applied, new Date().toISOString().slice(0, 10));
+    if (t.dataset.hide) { toggle(prefs.hidden, t.dataset.hide, true); return closeDetail(); }
+    if (t.dataset.dd) { view.open = view.open === t.dataset.dd ? null : t.dataset.dd; return renderFilters(); }
+    if (t.dataset.all) { const d = dropdowns().find(d => d.key === t.dataset.all); view[d.key] = new Set(d.options.map(o => o.id)); view.selected = null; return render(); }
+    if (t.dataset.none) { view[t.dataset.none] = new Set(); view.selected = null; return render(); }
+    if (t.hasAttribute("data-export")) return exportCsv();
+    if (t.hasAttribute("data-back")) return closeDetail();
+    if (t.classList.contains("job")) select(t.dataset.id);
+  });
+  document.addEventListener("change", e => {
+    const key = e.target.dataset && e.target.dataset.opt;
+    if (!key) return;
+    if (e.target.type === "checkbox") view[key][e.target.checked ? "add" : "delete"](e.target.value);
+    else { view[key] = e.target.value; view.open = null; }
+    view.selected = null;
+    render();
+  });
+  document.addEventListener("keydown", e => { if (e.key === "Escape" && view.open) { view.open = null; renderFilters(); } });
+  el("refreshBtn").addEventListener("click", load);
+  el("q").addEventListener("input", e => { view.q = e.target.value; render(); });
+
+  // "Add to Home Screen" tip for iPhone Safari, until closed
+  const ios = /iphone|ipad|ipod/i.test(navigator.userAgent);
+  const standalone = window.navigator.standalone || matchMedia("(display-mode: standalone)").matches;
+  el("homeTip").hidden = !(ios && !standalone && !prefs.tipClosed);
+  el("tipClose").addEventListener("click", () => { prefs.tipClosed = true; savePrefs(); el("homeTip").hidden = true; });
+
+  // ---------- LinkedIn posts side ----------
+  // LinkedIn's post search handles OR/AND badly, so each button is one simple search
+  const POST_TOPICS = SITE.posts || [];
+  const WHEN = [["past-24h", "24 hours"], ["past-week", "Past week"], ["past-month", "Past month"]];
+  let when = WHEN.some(w => w[0] === saved.postWhen) ? saved.postWhen : "past-week";
+  const JOB_TPR = { "past-24h": "r86400", "past-week": "r604800", "past-month": "r2592000" };
+  function remoteJobsUrl(keywords) {
+    const p = new URLSearchParams({ keywords, f_WT: "2", geoId: SITE.remote_jobs_geo || "91000007", f_TPR: JOB_TPR[when], sortBy: "DD" });
+    return "https://www.linkedin.com/jobs/search/?" + p.toString();
+  }
+  function postSearchUrl(keywords) {
+    const p = new URLSearchParams({ keywords, datePosted: `"${when}"`, sortBy: '"date_posted"' });
+    return "https://www.linkedin.com/search/results/content/?" + p.toString();
+  }
+  function renderPosts() {
+    el("whenBar").innerHTML = '<span>Posted in:</span>' + WHEN.map(([w, label]) =>
+      `<button type="button" class="btn small${w === when ? " on" : ""}" data-when="${w}" aria-checked="${w === when}" role="radio">${label}</button>`).join("");
+    el("topics").innerHTML = POST_TOPICS.map(t => `<div class="topic">
+        <h3>${esc(t.name)}</h3>
+        <div class="links">${t.q.map(k =>
+          `<a class="btn" href="${esc(t.jobs ? remoteJobsUrl(k) : postSearchUrl(k))}" target="_blank" rel="noopener">${esc(k)} ↗</a>`).join("")}</div>
+      </div>`).join("");
+  }
+  el("whenBar").addEventListener("click", e => {
+    const b = e.target.closest("[data-when]");
+    if (!b) return;
+    when = b.dataset.when;
+    prefs.postWhen = when; savePrefs();
+    renderPosts();
+  });
+  el("postSearch").addEventListener("submit", e => {
+    e.preventDefault();
+    const topic = el("postTopic").value.trim().replace(/^hiring\s+/i, "");
+    if (topic) window.open(postSearchUrl("hiring " + topic), "_blank", "noopener");
+  });
+  renderPosts();
+
+  // ---------- switch between the two sides ----------
+  function showSide(side) {
+    prefs.side = side; savePrefs();
+    el("jobsView").hidden = side !== "jobs";
+    el("postsView").hidden = side !== "posts";
+    el("refreshBtn").hidden = side !== "jobs";
+    document.querySelectorAll(".views button").forEach(b => b.setAttribute("aria-selected", String(b.dataset.view === side)));
+    if (side !== "jobs") closeDetail();
+  }
+  document.querySelectorAll(".views button").forEach(b => b.addEventListener("click", () => showSide(b.dataset.view)));
+  showSide(location.hash === "#posts" ? "posts" : location.hash === "#jobs" ? "jobs" : prefs.side);
+
+  load();
+</script>
+</body>
+</html>
