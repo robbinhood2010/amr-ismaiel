@@ -268,7 +268,7 @@ def main():
     for c in CFG["countries"]:
         code = c["code"]
         for keywords in CFG["queries"][c.get("queries", "main")]:
-            for page in range(PAGES + c.get("extra_pages", 0)):
+            for page in range(max(1, PAGES + c.get("extra_pages", 0))):   # extra_pages may be negative
                 q = {"keywords": keywords, "geoId": c["geo"], "f_TPR": POSTED, "sortBy": "DD", "start": page * 10}
                 try:
                     jobs = jf.parse_search(jf.fetch(jf.SEARCH_URL + urllib.parse.urlencode(q)))

@@ -24,51 +24,257 @@
     ]
   },
   "countries": [
-    {"code": "EU", "name": "European Union", "flag": "🇪🇺", "geo": "91000000", "queries": "plenty", "extra_pages": 2},
-    {"code": "GB", "name": "United Kingdom", "flag": "🇬🇧", "geo": "101165590", "queries": "plenty"},
-    {"code": "NO", "name": "Norway", "flag": "🇳🇴", "geo": "103819153", "queries": "plenty"},
-    {"code": "CH", "name": "Switzerland", "flag": "🇨🇭", "geo": "106693272", "queries": "plenty"},
-    {"code": "US", "name": "United States", "flag": "🇺🇸", "geo": "103644278", "queries": "plenty", "extra_pages": 2},
-    {"code": "JP", "name": "Japan", "flag": "🇯🇵", "geo": "101355337", "queries": "rare"},
-    {"code": "TW", "name": "Taiwan", "flag": "🇹🇼", "geo": "104187078", "queries": "rare"},
-    {"code": "SA", "name": "Saudi Arabia", "flag": "🇸🇦", "geo": "100459316", "queries": "rare"},
-    {"code": "AE", "name": "United Arab Emirates", "flag": "🇦🇪", "geo": "104305776", "queries": "rare"},
-    {"code": "QA", "name": "Qatar", "flag": "🇶🇦", "geo": "104170880", "queries": "rare"},
-    {"code": "KW", "name": "Kuwait", "flag": "🇰🇼", "geo": "103239229", "queries": "rare"},
-    {"code": "OM", "name": "Oman", "flag": "🇴🇲", "geo": "103619019", "queries": "rare"},
-    {"code": "BH", "name": "Bahrain", "flag": "🇧🇭", "geo": "100425729", "queries": "rare"}
+    {
+      "code": "EU",
+      "name": "European Union",
+      "flag": "🇪🇺",
+      "geo": "91000000",
+      "queries": "plenty",
+      "extra_pages": 2
+    },
+    {
+      "code": "GB",
+      "name": "United Kingdom",
+      "flag": "🇬🇧",
+      "geo": "101165590",
+      "queries": "plenty",
+      "extra_pages": -1
+    },
+    {
+      "code": "NO",
+      "name": "Norway",
+      "flag": "🇳🇴",
+      "geo": "103819153",
+      "queries": "plenty",
+      "extra_pages": -1
+    },
+    {
+      "code": "CH",
+      "name": "Switzerland",
+      "flag": "🇨🇭",
+      "geo": "106693272",
+      "queries": "plenty",
+      "extra_pages": -1
+    },
+    {
+      "code": "US",
+      "name": "United States",
+      "flag": "🇺🇸",
+      "geo": "103644278",
+      "queries": "plenty",
+      "extra_pages": 2
+    },
+    {
+      "code": "JP",
+      "name": "Japan",
+      "flag": "🇯🇵",
+      "geo": "101355337",
+      "queries": "rare",
+      "extra_pages": -1
+    },
+    {
+      "code": "TW",
+      "name": "Taiwan",
+      "flag": "🇹🇼",
+      "geo": "104187078",
+      "queries": "rare",
+      "extra_pages": -1
+    },
+    {
+      "code": "SA",
+      "name": "Saudi Arabia",
+      "flag": "🇸🇦",
+      "geo": "100459316",
+      "queries": "rare",
+      "extra_pages": -1
+    },
+    {
+      "code": "AE",
+      "name": "United Arab Emirates",
+      "flag": "🇦🇪",
+      "geo": "104305776",
+      "queries": "rare",
+      "extra_pages": -1
+    },
+    {
+      "code": "QA",
+      "name": "Qatar",
+      "flag": "🇶🇦",
+      "geo": "104170880",
+      "queries": "rare",
+      "extra_pages": -1
+    },
+    {
+      "code": "KW",
+      "name": "Kuwait",
+      "flag": "🇰🇼",
+      "geo": "103239229",
+      "queries": "rare",
+      "extra_pages": -1
+    },
+    {
+      "code": "OM",
+      "name": "Oman",
+      "flag": "🇴🇲",
+      "geo": "103619019",
+      "queries": "rare",
+      "extra_pages": -1
+    },
+    {
+      "code": "BH",
+      "name": "Bahrain",
+      "flag": "🇧🇭",
+      "geo": "100425729",
+      "queries": "rare",
+      "extra_pages": -1
+    }
   ],
   "roles": [
-    {"id": "postdoc", "label": "🔬 Postdoc / research fellow", "title_regex": "post[\\s-]?do[ck]|research fellow|research associate|wissenschaftliche|博士研究員|博士後研究員|ポスドク|特任研究員"},
-    {"id": "instructor", "label": "📚 Lecturer / instructor", "title_regex": "lecturer|instructor|teaching fellow|teaching professor|professor of (the )?(practice|teaching|instruction)|teaching faculty|teaching associate|lektor|chargé d.enseignement|講師"},
-    {"id": "faculty", "label": "🎓 Assistant / associate professor", "title_regex": "professor|tenure[- ]track|faculty|open rank|førsteamanuensis|enseignant.chercheur|maître de conférences|助教|准教授"},
-    {"id": "researcher", "label": "🧪 Researcher / scientist", "title_regex": "researcher|research scientist|scientist|forsker|investigador|chercheur"}
+    {
+      "id": "postdoc",
+      "label": "🔬 Postdoc / research fellow",
+      "title_regex": "post[\\s-]?do[ck]|research fellow|research associate|wissenschaftliche|博士研究員|博士後研究員|ポスドク|特任研究員"
+    },
+    {
+      "id": "instructor",
+      "label": "📚 Lecturer / instructor",
+      "title_regex": "lecturer|instructor|teaching fellow|teaching professor|professor of (the )?(practice|teaching|instruction)|teaching faculty|teaching associate|lektor|chargé d.enseignement|講師"
+    },
+    {
+      "id": "faculty",
+      "label": "🎓 Assistant / associate professor",
+      "title_regex": "professor|tenure[- ]track|faculty|open rank|førsteamanuensis|enseignant.chercheur|maître de conférences|助教|准教授"
+    },
+    {
+      "id": "researcher",
+      "label": "🧪 Researcher / scientist",
+      "title_regex": "researcher|research scientist|scientist|forsker|investigador|chercheur"
+    }
   ],
   "skills": [
-    {"id": "wind", "label": "Wind turbines & wind energy", "weight": 6, "regex": "wind turbine|wind energy|wind power|offshore wind|wind farm|rotor blade|multi-rotor|floating wind"},
-    {"id": "aeroelastic", "label": "Aeroelasticity & structural dynamics", "weight": 5, "regex": "aeroelastic|structural dynamic|fluid[- ]structure|vibration|rotor dynamic|modal analysis"},
-    {"id": "fatigue", "label": "Fatigue, composites & mechanical design", "weight": 3, "regex": "fatigue|composite|structural analysis|mechanical design|finite element|\\bfea\\b|\\bfem\\b"},
-    {"id": "fluids", "label": "Aerodynamics, fluid mechanics & CFD", "weight": 3, "regex": "aerodynamic|fluid mechanic|\\bcfd\\b|turbulen|computational fluid"},
-    {"id": "ml", "label": "Machine learning for engineering", "weight": 2, "regex": "machine learning|deep learning|neural network|data[- ]driven|surrogate model"},
-    {"id": "control", "label": "Control & modelling / simulation", "weight": 2, "regex": "control system|yaw control|pitch control|modell?ing and simulation|digital twin|multibody"},
-    {"id": "mech", "label": "Mechanical / aerospace engineering", "weight": 3, "regex": "mechanical engineering|aerospace engineering|mechatronic|applied mechanics|solid mechanics"}
+    {
+      "id": "wind",
+      "label": "Wind turbines & wind energy",
+      "weight": 6,
+      "regex": "wind turbine|wind energy|wind power|offshore wind|wind farm|rotor blade|multi-rotor|floating wind"
+    },
+    {
+      "id": "aeroelastic",
+      "label": "Aeroelasticity & structural dynamics",
+      "weight": 5,
+      "regex": "aeroelastic|structural dynamic|fluid[- ]structure|vibration|rotor dynamic|modal analysis"
+    },
+    {
+      "id": "fatigue",
+      "label": "Fatigue, composites & mechanical design",
+      "weight": 3,
+      "regex": "fatigue|composite|structural analysis|mechanical design|finite element|\\bfea\\b|\\bfem\\b"
+    },
+    {
+      "id": "fluids",
+      "label": "Aerodynamics, fluid mechanics & CFD",
+      "weight": 3,
+      "regex": "aerodynamic|fluid mechanic|\\bcfd\\b|turbulen|computational fluid"
+    },
+    {
+      "id": "ml",
+      "label": "Machine learning for engineering",
+      "weight": 2,
+      "regex": "machine learning|deep learning|neural network|data[- ]driven|surrogate model"
+    },
+    {
+      "id": "control",
+      "label": "Control & modelling / simulation",
+      "weight": 2,
+      "regex": "control system|yaw control|pitch control|modell?ing and simulation|digital twin|multibody"
+    },
+    {
+      "id": "mech",
+      "label": "Mechanical / aerospace engineering",
+      "weight": 3,
+      "regex": "mechanical engineering|aerospace engineering|mechatronic|applied mechanics|solid mechanics"
+    }
   ],
   "title_rules": [
-    {"points": 3, "regex": "wind|aeroelastic|mechanical|aerospace|structural|fluid|energy"},
-    {"points": -2, "regex": "professor|tenure[- ]track|faculty|open rank|førsteamanuensis|助教|准教授", "unless": "post[\\s-]?do[ck]|lecturer|instructor|teaching|instruction|lektor"},
-    {"points": -10, "regex": "technical (instructor|trainer)|equipment instructor|simulation instructor|maintenance trainer|pilot|helicopter|operator|armament|\\betch\\b|installation|apprentic|avionics|aircraft maintenance|\\bb[12]\\b|driving|fitness|language|\\bojt\\b|technical training|training services|trainer\\b|automotive technician|plumbing|hvac|welding|forklift|swim|yoga|nursing|medical|clinical|pharmacy|biolog|chemistry|economics|law\\b|english|mathematics teacher|kindergarten|school"}
+    {
+      "points": 3,
+      "regex": "wind|aeroelastic|mechanical|aerospace|structural|fluid|energy"
+    },
+    {
+      "points": -2,
+      "regex": "professor|tenure[- ]track|faculty|open rank|førsteamanuensis|助教|准教授",
+      "unless": "post[\\s-]?do[ck]|lecturer|instructor|teaching|instruction|lektor"
+    },
+    {
+      "points": -10,
+      "regex": "technical (instructor|trainer)|equipment instructor|simulation instructor|maintenance trainer|pilot|helicopter|operator|armament|\\betch\\b|installation|apprentic|avionics|aircraft maintenance|\\bb[12]\\b|driving|fitness|language|\\bojt\\b|technical training|training services|trainer\\b|automotive technician|plumbing|hvac|welding|forklift|swim|yoga|nursing|medical|clinical|pharmacy|biolog|chemistry|economics|law\\b|english|mathematics teacher|kindergarten|school"
+    }
   ],
   "other_role_points": -6,
-  "languages": {"names": "german|french|dutch|swedish|danish|norwegian|spanish|italian|japanese|chinese|mandarin|portuguese|finnish|polish", "points": -4},
-  "nationals": {"points": -8},
-  "thresholds": {"strong": 14, "good": 8},
+  "languages": {
+    "names": "german|french|dutch|swedish|danish|norwegian|spanish|italian|japanese|chinese|mandarin|portuguese|finnish|polish",
+    "points": -4
+  },
+  "nationals": {
+    "points": -8
+  },
+  "thresholds": {
+    "strong": 14,
+    "good": 8
+  },
   "remote_jobs_geo": "92000000",
   "posts": [
-    {"name": "🔬 Postdoc posts", "q": ["postdoc wind turbine", "postdoc wind energy", "postdoc aeroelastic", "postdoc offshore wind", "postdoc structural dynamics"]},
-    {"name": "📚 Lecturer & instructor posts", "q": ["lecturer mechanical engineering", "instructor mechanical engineering", "teaching fellow engineering"]},
-    {"name": "🇪🇺 Europe wind hubs", "q": ["DTU Wind postdoc", "TU Delft wind energy postdoc", "NTNU wind postdoc", "Fraunhofer IWES"]},
-    {"name": "🇯🇵🇹🇼 Japan & Taiwan", "q": ["postdoc Japan wind energy", "JSPS postdoc engineering", "postdoc Taiwan mechanical engineering"]},
-    {"name": "🇺🇸 USA", "q": ["postdoc NREL wind", "postdoc wind energy university", "teaching professor mechanical engineering"]},
-    {"name": "🇸🇦🇦🇪 Gulf universities", "q": ["KFUPM postdoc", "Khalifa University postdoc", "lecturer mechanical engineering Saudi", "Qatar University lecturer"]}
+    {
+      "name": "🔬 Postdoc posts",
+      "q": [
+        "postdoc wind turbine",
+        "postdoc wind energy",
+        "postdoc aeroelastic",
+        "postdoc offshore wind",
+        "postdoc structural dynamics"
+      ]
+    },
+    {
+      "name": "📚 Lecturer & instructor posts",
+      "q": [
+        "lecturer mechanical engineering",
+        "instructor mechanical engineering",
+        "teaching fellow engineering"
+      ]
+    },
+    {
+      "name": "🇪🇺 Europe wind hubs",
+      "q": [
+        "DTU Wind postdoc",
+        "TU Delft wind energy postdoc",
+        "NTNU wind postdoc",
+        "Fraunhofer IWES"
+      ]
+    },
+    {
+      "name": "🇯🇵🇹🇼 Japan & Taiwan",
+      "q": [
+        "postdoc Japan wind energy",
+        "JSPS postdoc engineering",
+        "postdoc Taiwan mechanical engineering"
+      ]
+    },
+    {
+      "name": "🇺🇸 USA",
+      "q": [
+        "postdoc NREL wind",
+        "postdoc wind energy university",
+        "teaching professor mechanical engineering"
+      ]
+    },
+    {
+      "name": "🇸🇦🇦🇪 Gulf universities",
+      "q": [
+        "KFUPM postdoc",
+        "Khalifa University postdoc",
+        "lecturer mechanical engineering Saudi",
+        "Qatar University lecturer"
+      ]
+    }
   ]
 }
