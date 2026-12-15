@@ -1,6 +1,6 @@
-# Academic Job Finder
+# Postdoc & Lecturer Finder
 
-A phone-friendly job page for Dr. Full Name: Postdoc, lecturer and assistant professor positions in electrical power and energy, in the Gulf, Egypt and Europe.
+A phone-friendly job page for Dr. Amr Ismaiel: Postdoc and lecturer / instructor positions in wind energy, aeroelasticity and mechanical engineering, in Europe, Japan, Taiwan, the USA and the Gulf.
 The jobs come from LinkedIn's public job listings. The page is rebuilt automatically every morning by GitHub Actions
 and published with GitHub Pages.
 
