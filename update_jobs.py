@@ -26,6 +26,9 @@ with open(os.path.join(HERE, "site.json"), encoding="utf-8") as f:
 
 PAGES = int(os.environ.get("PAGES", "3"))   # pages of 10 jobs per search; a country can add "extra_pages"
 MAX_NEW_DETAILS = int(os.environ.get("MAX_NEW_DETAILS", CFG.get("max_new_details", 200)))  # the rest come on later days
+# GitHub stops a run after 60 minutes, so stop fetching descriptions after this long, or when LinkedIn keeps refusing
+DETAILS_MINUTES = float(os.environ.get("DETAILS_MINUTES", "20"))
+MAX_FAILS_IN_A_ROW = 5
 jf.MIN_GAP = float(os.environ.get("MIN_GAP", "1.5"))
 POSTED = CFG.get("posted", "r2592000")      # last month
 
@@ -270,7 +273,7 @@ def main():
                 try:
                     jobs = jf.parse_search(jf.fetch(jf.SEARCH_URL + urllib.parse.urlencode(q)))
                 except Exception as e:
-                    print(f"  {code} search failed: {e}")
+                    print(f"  {code} search failed: {e}", flush=True)
                     failed += 1
                     break
                 for j in jobs:
@@ -285,15 +288,21 @@ def main():
         sys.exit("LinkedIn returned no jobs, keeping yesterday's page.")
 
     # fetch descriptions for remote-only jobs first (they need checking), then the best title matches
-    details, fetched = {}, 0
+    details, fetched, fails, stop_at = {}, 0, 0, time.time() + DETAILS_MINUTES * 60
     for j in sorted(found.values(), key=lambda j: (not remote_only(j["country"]), -rate(j, None)[0])):
         d = old_details.get(j["id"])
-        if (not d or d.get("error")) and fetched < MAX_NEW_DETAILS:
+        busy = fetched >= MAX_NEW_DETAILS or fails >= MAX_FAILS_IN_A_ROW or time.time() > stop_at
+        if (not d or d.get("error")) and not busy:
             try:
                 d = jf.parse_detail(jf.fetch(jf.DETAIL_URL + j["id"]))
-                fetched += 1
+                fetched, fails = fetched + 1, 0
+                if fetched % 25 == 0:
+                    print(f"  {fetched} descriptions fetched", flush=True)
             except Exception as e:
-                print(f"  details for {j['id']} failed: {e}")
+                fails += 1
+                print(f"  details for {j['id']} failed: {e}", flush=True)
+                if fails == MAX_FAILS_IN_A_ROW:
+                    print("  LinkedIn keeps refusing; the other descriptions will be fetched on later days.", flush=True)
                 d = None
         if d:
             details[j["id"]] = d

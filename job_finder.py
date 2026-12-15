@@ -38,8 +38,8 @@ def fetch(url):
         except urllib.error.HTTPError as e:
             if e.code == 400 or e.code == 404:
                 return ""  # LinkedIn answers 400 past the last page
-            if e.code == 429 and attempt < 3:
-                time.sleep(3 * (attempt + 1))
+            if e.code == 429 and attempt < 3:   # too many requests: back off longer each time
+                time.sleep(5 * 2 ** attempt)
                 continue
             raise
         except (urllib.error.URLError, TimeoutError, ConnectionError):
